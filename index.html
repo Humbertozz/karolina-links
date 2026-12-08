@@ -103,7 +103,9 @@ document.getElementById('on').textContent=t.on;
 document.getElementById('sub').textContent=t.sub;
 document.getElementById('cta2').textContent=t.ex;
 const a=document.getElementById('tg');
-a.href=/^https:\/\/t\.me\//.test(TELEGRAM)?TELEGRAM:"#";
+/* avisa o bot de onde a pessoa veio: espanhol -> México (bot já fala espanhol), português -> Brasil */
+const START={es:"mx",pt:"br"}[lg];
+a.href=/^https:\/\/t\.me\//.test(TELEGRAM)?TELEGRAM+(START?"?start="+START:""):"#";
 document.getElementById('rod').textContent=/SEU_USUARIO/.test(TELEGRAM)?"Link de exemplo — troque pelo Telegram real.":"© "+new Date().getFullYear()+" Karolina Gutierrez";
 }
 </script>
